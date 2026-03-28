@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout - Local Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#f4f6fb}
+
+header{
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  color:#fff;
+  padding:20px;
+  text-align:center;
+}
+
+.container{
+  max-width:1000px;
+  margin:30px auto;
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:20px;
+}
+
+.box{
+  background:#fff;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+h2{margin-bottom:15px}
+
+input,select{
+  width:100%;
+  padding:10px;
+  margin-bottom:12px;
+  border-radius:8px;
+  border:1px solid #ddd;
+}
+
+button{
+  background:#667eea;
+  color:#fff;
+  border:none;
+  padding:12px;
+  width:100%;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:16px;
+}
+
+button:hover{background:#5a67d8}
+
+.order-item{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:10px;
+}
+
+.total{
+  font-weight:600;
+  font-size:18px;
+  margin-top:10px;
+}
+
+.success{
+  display:none;
+  text-align:center;
+  padding:20px;
+  background:#d4edda;
+  color:#155724;
+  border-radius:10px;
+  margin-top:20px;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Checkout</h1>
+  <p>Complete your order</p>
+</header>
+
+<div class="container">
+
+  <!-- Billing Details -->
+  <div class="box">
+    <h2>Billing Details</h2>
+    <input type="text" placeholder="Full Name" required>
+    <input type="email" placeholder="Email Address" required>
+    <input type="text" placeholder="Phone Number" required>
+    <input type="text" placeholder="Address" required>
+    <input type="text" placeholder="City" required>
+    <select>
+      <option>Cash on Delivery</option>
+      <option>UPI</option>
+      <option>Credit/Debit Card</option>
+    </select>
+
+    <button onclick="placeOrder()">Place Order</button>
+
+    <div class="success" id="successMsg">
+      ✅ Order Placed Successfully!
+    </div>
+  </div>
+
+  <!-- Order Summary -->
+  <div class="box">
+    <h2>Order Summary</h2>
+    <div id="orderItems"></div>
+    <div class="total">Total: ₹<span id="total">0</span></div>
+  </div>
+
+</div>
+
+<script>
+// Demo cart data (you can connect from main page later)
+const cart = [
+  {name:"Rice Bag", price:1200},
+  {name:"Cooking Oil", price:250},
+  {name:"Milk", price:60}
+];
+
+function loadOrder(){
+  const container = document.getElementById("orderItems");
+  let total = 0;
+  container.innerHTML="";
+
+  cart.forEach(item=>{
+    total += item.price;
+    container.innerHTML += `
+      <div class="order-item">
+        <span>${item.name}</span>
+        <span>₹${item.price}</span>
+      </div>`;
+  });
+
+  document.getElementById("total").innerText = total;
+}
+
+function placeOrder(){
+  document.getElementById("successMsg").style.display = "block";
+}
+
+loadOrder();
+</script>
+
+</body>
+</html>
